@@ -8,7 +8,6 @@ class MRAggregationVentes(MRJob):
         row = list(csv.reader([line]))[0]
 
         try:
-            # ignorer l'entête
             if row[0] == "Row ID":
                 return
 
@@ -17,7 +16,6 @@ class MRAggregationVentes(MRJob):
             category = row[14]
             sales = float(row[17])
 
-            # convertir la date en période (année-mois)
             date_obj = datetime.strptime(order_date, "%m/%d/%Y")
             period = date_obj.strftime("%Y-%m")
 
